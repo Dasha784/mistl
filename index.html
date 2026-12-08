@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MISTL</title>
+<meta name="claude:search" content="Концепт-сайт бренду одягу MISTL: білий редакційний мінімалізм, шкіра, корсети, вовна в смужку. Заставка, образи у вигляді журнальних розворотів, каталог верхнього й нижнього одягу та аксесуарів, картки товарів з підбором розміру. Демо-магазин для портфоліо з плавними переходами.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter+Tight:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ЗАСТАВКА -->
+<section id="intro" class="intro" aria-label="Заставка">
+  <div class="in-logo"><span>MISTL</span></div>
+  <div class="in-pic"><img src="img/v3/pile.jpg" alt="Купа чорного одягу зі шкіри й трикотажу"></div>
+  <a href="#home" class="in-btn" id="enter"><span>До каталогу</span></a>
+  <div class="in-foot"><span>Колекція FW26</span><span class="in-count" id="count">000</span><span>Київ</span></div>
+  <div class="in-line"><i id="bar"></i></div>
+</section>
+
+<!-- САЙТ -->
+<div id="shop" class="shop" hidden>
+  <header class="hd" id="hd">
+    <a href="#home" class="logo" aria-label="MISTL — на головну">MISTL</a>
+    <nav class="nav" id="nav" aria-label="Розділи"></nav>
+    <div class="hd-r"><a href="#outerwear" class="u">Каталог</a><span class="bag">Кошик (0)</span></div>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </header>
+  <div class="mnav" id="mnav"></div>
+  <main id="view" class="view" tabindex="-1"></main>
+  <footer class="ft">
+    <div class="ft-c">
+      <a href="#home" class="ft-logo">MISTL</a>
+      <div class="fcol"><b>Каталог</b><a href="#looks">Образи</a><a href="#outerwear">Верхній одяг</a><a href="#bottoms">Нижній одяг</a><a href="#accessories">Аксесуари</a></div>
+      <div class="fcol"><b>Допомога</b><button type="button" data-info="sizes">Таблиця розмірів</button><button type="button" data-info="delivery">Доставка по Україні</button><button type="button" data-info="returns">Повернення 14 днів</button><button type="button" data-info="care">Догляд за річчю</button></div>
+      <div class="fcol"><b>Контакти</b><a href="mailto:hello@mistl.ua">hello@mistl.ua</a><button type="button" data-info="social">Instagram</button><button type="button" data-info="social">Telegram</button></div>
+    </div>
+    <div class="ft-b"><span>© MISTL 2026</span><span>Демо-сайт портфоліо. Замовлення не приймаються.</span><a href="#top" id="totop">Догори ↑</a></div>
+  </footer>
+</div>
+
+<!-- ПЕРЕХІД -->
+
+
+<!-- ВІКНО -->
+<div class="modal" id="modal" hidden>
+  <div class="m-box" role="dialog" aria-modal="true" aria-labelledby="m-t" aria-describedby="m-d">
+    <button class="m-x" id="m-x" aria-label="Закрити">×</button>
+    <h2 id="m-t">Зараз це неможливо</h2>
+    <p id="m-d">Це демонстраційний сайт-портфоліо.<br>Замовлення поки не приймаються.</p>
+    <button type="button" class="btn" id="m-ok"><span>Зрозуміло</span></button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
