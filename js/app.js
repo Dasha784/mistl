@@ -55,7 +55,7 @@
       '<section class="sec"><div class="sec-h"><div><span class="cap g k rv">03 / 04</span><h2>' + lines('Образи') + '</h2></div><a class="lnk rv" href="#looks">Усі образи</a></div>' +
       '<div class="lks">' + D.looks.map(function (l, i) { return lookCard(l, i); }).join('') + '</div></section>' +
       '<section class="sec"><div class="sec-h"><div><span class="cap g k rv">04 / 04</span><h2>' + lines('Нове в каталозі') + '</h2></div><a class="lnk rv" href="#outerwear">Увесь каталог</a></div>' +
-      grid(['croc-jacket', 'sheer-corset-top', 'leather-cargo', 'buckle-bag'], 'rv') + '</section>';
+      grid(['croc-jacket', 'sheer-corset-top', 'wide-jeans', 'buckle-bag'], 'rv') + '</section>';
   }
   function count(cat) { return D.items.filter(function (i) { return i.cat === cat; }).length; }
 
