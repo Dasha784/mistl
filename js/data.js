@@ -11,11 +11,11 @@ window.MISTL_DATA = {
     { id: 'acc',    hash: 'accessories', title: 'Аксесуари',    lead: 'Сумки з м’якої шкіри та взуття, що задає силует усьому образу.' }
   ],
   looks: [
-    { cover: 'w/dress-3.jpg', views: ['w/dress-1.jpg', 'w/dress-2.jpg', 'w/dress-5.jpg'], detail: 'w/dress-4.jpg',
+    { cover: 'w/dress-3.jpg', views: ['w/dress-1.jpg', 'w/dress-2.jpg'], detail: 'w/dress-4.jpg',
       line: 'Сукня-міні з поясом, чоботи з м’якої шкіри.',
-      text: 'Трикотажна сукня по фігурі з високим горлом. Широкий замшевий пояс з латунною пряжкою. Чоботи на шпильці.',
-      items: ['turtleneck-dress', 'patent-boots', 'wedge-boots'] },
-    { cover: 'w/corset-2.jpg', views: ['w/corset-1.jpg', 'w/corset-3.jpg'], detail: 'w/corset-1.jpg',
+      text: 'Трикотажна сукня по фігурі з високим горлом. Широкий замшевий пояс з латунною пряжкою. Чоботи на танкетці з м’якої шкіри.',
+      items: ['turtleneck-dress', 'wedge-boots', 'patent-boots'] },
+    { cover: 'w/corset-2.jpg', views: ['w/corset-1.jpg', 'w/corset-3.jpg'], detail: 'w/corset-detail.jpg',
       line: 'Корсет із шифоновими рукавами, спідниця в підлогу, клатч.',
       text: 'Корсет на гнучких кісточках тримає форму без бретелей. Рукави з шовкового шифону, довжина до кисті.',
       items: ['sheer-corset-top', 'satin-cami', 'buckle-bag', 'bow-pumps'] },
@@ -23,10 +23,10 @@ window.MISTL_DATA = {
       line: 'Жакет, корсет і штани в тонку смужку, сумка-хобо.',
       text: 'Жакет з асиметричною застібкою, корсет на ґудзиках і штани кльош з тієї ж вовни в тонку смужку. Сумка з м’якої шкіри з люверсами.',
       items: ['drape-blazer', 'pinstripe-corset', 'pinstripe-trousers', 'hobo-bag'] },
-    { cover: 'w/blazer-2.jpg', views: ['w/blazer-1.jpg', 'w/blazer-3.jpg'], detail: 'w/blazer-1.jpg',
-      line: 'Жакет із сорочкою, міні, лакові ботфорти.',
-      text: 'Приталений жакет поверх бавовняної сорочки, міні-спідниця й лакові ботфорти на шпильці 11 см.',
-      items: ['cardigan-shirt', 'patent-boots', 'hobo-bag', 'fur-jacket'] }
+    { cover: 'w/blazer-2.jpg', views: ['w/blazer-1.jpg', 'w/blazer-3.jpg'], detail: 'w/blazer-detail.jpg',
+      line: 'Сатиновий топ із мереживом, широкі джинси з ремінцем, сумка на плече.',
+      text: 'Шовковий корсетний топ із мереживом Ліверс, широкі чорні джинси 14 oz із вшитим ремінцем і компактна шкіряна сумка з пряжками.',
+      items: ['satin-cami', 'wide-jeans', 'buckle-bag', 'bow-pumps'] }
   ],
   items: [
     { id: 'fur-jacket', cat: 'outer', sizes: 'clothes', img: 'w/fur-jacket.jpg', name: 'Куртка з довгим ворсом', tag: 'Штучний ворс · стрази', price: 4599,
