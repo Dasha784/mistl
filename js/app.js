@@ -15,7 +15,7 @@
   var view = $('#view'), shop = $('#shop'), intro = $('#intro');
 
   /* ---------- навігація ---------- */
-  var NAV = [['home', 'Головна'], ['story', 'Історія'], ['looks', 'Образи'], ['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['accessories', 'Аксесуари']];
+  var NAV = [['home', 'Головна'], ['story', 'Історія'], ['looks', 'Образи'], ['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['shoes', 'Взуття'], ['accessories', 'Аксесуари']];
   $('#nav').innerHTML = NAV.map(function (n) { return '<a class="u" href="#' + n[0] + '" data-k="' + n[0] + '">' + n[1] + '</a>'; }).join('');
   $('#mnav').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('');
 
@@ -40,7 +40,8 @@
   /* ---------- сторінки ---------- */
   function pHome() {
     var cats = [['looks', 'Образи', D.looks.length, D.looks[2].cover, true], ['outerwear', 'Верхній одяг', count('outer'), 'w/drape-blazer.jpg'],
-      ['bottoms', 'Нижній одяг', count('bottom'), 'w/pinstripe-trousers.jpg'], ['accessories', 'Аксесуари', count('acc'), 'w/patent-boots.jpg']];
+      ['bottoms', 'Нижній одяг', count('bottom'), 'w/pinstripe-trousers.jpg'], ['shoes', 'Взуття', count('shoes'), 'w/patent-boots.jpg'],
+      ['accessories', 'Аксесуари', count('acc'), 'w/embossed-bag.jpg']];
     return '<section class="hero"><div class="h-l"><span class="cap g rv">Колекція FW26</span>' +
       '<h1 class="h-logo">' + lines('MISTL') + '</h1>' +
       '<p class="h-p rv">Перша колекція: ' + D.items.length + ' речей і ' + D.looks.length + ' образи. Шкіра, вовна, шифон. Розміри XS–XL.</p>' +
@@ -85,7 +86,7 @@
 
   function pCat(hash) {
     var c = CAT[hash], ids = D.items.filter(function (i) { return i.cat === c.id; }).map(function (i) { return i.id; });
-    var tabs = [['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['accessories', 'Аксесуари'], ['looks', 'Образи']];
+    var tabs = [['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['shoes', 'Взуття'], ['accessories', 'Аксесуари'], ['looks', 'Образи']];
     return crumbs([['home', 'Головна'], ['', c.title]]) +
       '<div class="page-h"><div><h1>' + lines(c.title) + '</h1><span class="cap g rv" style="display:block;margin-top:18px">' + ids.length + ' ' + plural(ids.length) + '</span></div><p class="rv">' + esc(c.lead) + '</p></div>' +
       '<nav class="tabs rv">' + tabs.map(function (t) { return '<a href="#' + t[0] + '"' + (t[0] === hash ? ' class="on"' : '') + '>' + t[1] + '</a>'; }).join('') +
