@@ -15,7 +15,7 @@
   var view = $('#view'), shop = $('#shop'), intro = $('#intro');
 
   /* ---------- навігація ---------- */
-  var NAV = [['home', 'Головна'], ['looks', 'Образи'], ['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['accessories', 'Аксесуари']];
+  var NAV = [['home', 'Головна'], ['story', 'Історія'], ['looks', 'Образи'], ['outerwear', 'Верхній одяг'], ['bottoms', 'Нижній одяг'], ['accessories', 'Аксесуари']];
   $('#nav').innerHTML = NAV.map(function (n) { return '<a class="u" href="#' + n[0] + '" data-k="' + n[0] + '">' + n[1] + '</a>'; }).join('');
   $('#mnav').innerHTML = NAV.map(function (n) { return '<a href="#' + n[0] + '">' + n[1] + '</a>'; }).join('');
 
@@ -44,7 +44,7 @@
     return '<section class="hero"><div class="h-l"><span class="cap g rv">Колекція FW26</span>' +
       '<h1 class="h-logo">' + lines('MISTL') + '</h1>' +
       '<p class="h-p rv">Перша колекція: ' + D.items.length + ' речей і ' + D.looks.length + ' образи. Шкіра, вовна, шифон. Розміри XS–XL.</p>' +
-      '<div class="h-cta rv"><a class="btn" href="#outerwear"><span>Перейти до каталогу</span></a><a class="lnk" href="#looks">Дивитися образи</a></div>' +
+      '<div class="h-cta rv"><a class="btn" href="#outerwear"><span>Перейти до каталогу</span></a><a class="btn o" href="#story"><span>Історія · Журнал</span></a><a class="lnk" href="#looks">Дивитися образи</a></div>' +
       '<div class="h-sc cap g"><span>Гортайте вниз</span><span>01 / 04</span></div></div>' +
       '<div class="h-pic ri" data-par="0.05"><img src="' + img('v3/glove.jpg') + '" alt="Шкіряна рукавичка зі збіркою"></div></section>' +
       '<section class="sec"><div class="sec-h"><div><span class="cap g k rv">02 / 04</span><h2>' + lines('Розділи') + '</h2></div><span class="cap g rv">' + D.items.length + ' речей</span></div>' +
@@ -188,7 +188,45 @@
   }
 
   /* ---------- маршрутизатор ---------- */
-  var current = null, first = true;
+  var current = null, prevRoute = 'home', first = true;
+  function routeBackLabel(r) {
+    if (r === 'intro') return 'До заставки';
+    if (r === 'home' || !r) return 'На головну';
+    if (r === 'looks') return 'До образів';
+    if (/^look-\d+$/.test(r)) return 'До образу';
+    if (CAT[r]) return CAT[r].title;
+    return 'Назад';
+  }
+  function openStoryRoute() {
+    first = false;
+    closeMenu();
+    if (!intro.hidden) {
+      intro.hidden = true;
+      intro.className = 'intro';
+      document.body.classList.remove('is-loading');
+    }
+    if (shop.hidden && prevRoute !== 'intro') {
+      shop.hidden = false;
+      render(prevRoute || 'home');
+      showHeader(0);
+    }
+    current = 'story';
+    document.title = 'Історія · Журнал — MISTL';
+    $$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === 'story'); });
+    if (window.MISTL_STORY) {
+      var backTarget = prevRoute || 'home';
+      window.MISTL_STORY.open({
+        backLabel: routeBackLabel(backTarget),
+        hideHomeLink: backTarget === 'home',
+        onBack: function () {
+          location.hash = '#' + backTarget;
+        },
+        onLooks: function () {
+          location.hash = '#looks';
+        }
+      });
+    }
+  }
   function render(h) {
     var html, active = '', title = 'MISTL';
     if (h === 'home' || h === '') { html = pHome(); active = 'home'; }
@@ -207,10 +245,22 @@
   function route() {
     var h = location.hash.slice(1);
     if (h === 'top') { history.replaceState(null, '', '#' + (current || 'home')); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
-    if (h === 'intro') { showIntro(); return; }
-    if (!h && first) { showIntro(); return; }
+    if (h === 'story') {
+      if (current && current !== 'story') prevRoute = current;
+      openStoryRoute();
+      return;
+    }
+    var wasStory = window.MISTL_STORY && window.MISTL_STORY.isOpen();
+    if (wasStory) window.MISTL_STORY.close();
+    if (h === 'intro') { current = 'intro'; showIntro(); return; }
+    if (!h && first) { current = 'intro'; showIntro(); return; }
     closeMenu();
-    if (first || RM) { first = false; current = h; intro.hidden = true; shop.hidden = false; document.body.classList.remove('is-loading'); render(h); showHeader(); return; }
+    if (first || RM || wasStory) {
+      first = false; current = h || 'home'; intro.hidden = true; shop.hidden = false;
+      document.body.classList.remove('is-loading');
+      render(current); showHeader();
+      return;
+    }
     if (h === current) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     current = h;
     shop.classList.add('fade');
@@ -222,7 +272,7 @@
 
   /* ---------- заставка ---------- */
   function showIntro() {
-    first = false; intro.hidden = false; intro.className = 'intro'; shop.hidden = true; document.body.classList.add('is-loading');
+    first = false; document.title = 'MISTL'; intro.hidden = false; intro.className = 'intro'; shop.hidden = true; document.body.classList.add('is-loading');
     var bar = $('#bar'), cnt = $('#count'), t0 = performance.now(), dur = RM ? 1 : 1700;
     var im = $('.in-pic img'), loaded = im.complete;
     if (!loaded) im.addEventListener('load', function () { loaded = true; }, { once: true });
@@ -235,11 +285,20 @@
   }
   $('#enter').addEventListener('click', function (e) {
     e.preventDefault();
-    current = 'home'; history.pushState(null, '', '#home');
+    current = 'home'; prevRoute = 'intro'; history.pushState(null, '', '#home');
     shop.hidden = false; render('home'); showHeader(600);
     intro.classList.add('out');
     setTimeout(function () { intro.hidden = true; intro.className = 'intro'; document.body.classList.remove('is-loading'); }, RM ? 0 : 1400);
   });
+  var enterStory = $('#enter-story');
+  if (enterStory) {
+    enterStory.addEventListener('click', function (e) {
+      e.preventDefault();
+      prevRoute = 'intro';
+      history.pushState(null, '', '#story');
+      openStoryRoute();
+    });
+  }
 
   /* ---------- шапка ---------- */
   var hd = $('#hd'), lastY = 0;
