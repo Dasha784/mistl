@@ -302,6 +302,9 @@ body.story-open{overflow:hidden}
   .in-pic{width:min(92vw,520px);margin-top:-12vh}
   .in-actions{top:calc(50% + min(26vw,175px) - 8vh);width:min(86vw,340px);gap:10px}
   .in-btn{width:100%}
+  .h-cta{flex-direction:column;align-items:stretch;gap:12px;margin-top:28px}
+  .h-cta .btn{width:100%;height:50px}
+  .h-cta .lnk{align-self:center;margin-top:6px}
 }
 @media (max-width:560px){
   .cell{padding:16px 14px 18px}.ds,.cf .cap{display:none}
