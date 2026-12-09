@@ -889,8 +889,8 @@
 
     if (state.introStart !== null && !state.introCancelled) {
       var elapsed = (now - state.introStart) / 1000;
-      var swirlDur = 1.8;
-      alpha = smoothstep(elapsed / 0.55);
+      var swirlDur = 1.25;
+      alpha = smoothstep(elapsed / 0.35);
 
       if (elapsed < swirlDur) {
         var u = elapsed / swirlDur;
@@ -901,14 +901,14 @@
         scale *= 0.955 + 0.045 * smoothstep(u * 1.2);
       }
 
-      if (!state.introOpened && elapsed >= 1.25) {
+      if (!state.introOpened && elapsed >= 0.85) {
         state.introOpened = true;
         state.turnAnchorTop = false;
         state.targetPos = 1;
         state.prevTargetSpread = 1;
       }
 
-      if (elapsed >= swirlDur + 0.5) state.introStart = null;
+      if (elapsed >= swirlDur + 0.35) state.introStart = null;
     }
 
     if (state.closeSwirlStart !== null) {
@@ -1048,7 +1048,7 @@
     }
 
     if (!state.dragging) {
-      var omega = 1.55 + CFG.damping * 18;
+      var omega = 1.95 + CFG.damping * 20;
       var diff = state.targetPos - state.pos;
       var accel = diff * omega * omega - 2 * omega * state.velocity;
       state.velocity += accel * dt;

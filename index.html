@@ -7,6 +7,8 @@
 <meta name="claude:search" content="Концепт-сайт бренду одягу MISTL: білий редакційний мінімалізм, шкіра, корсети, вовна в смужку. Заставка, образи у вигляді журнальних розворотів, каталог верхнього й нижнього одягу та аксесуарів, картки товарів з підбором розміру. Демо-магазин для портфоліо з плавними переходами.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/v3/pile.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/v3/glove.jpg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter+Tight:wght@400;500&family=Spectral:ital,wght@0,400;1,400&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -15,12 +17,12 @@
 <!-- ЗАСТАВКА -->
 <section id="intro" class="intro" aria-label="Заставка">
   <div class="in-logo"><span>MISTL</span></div>
-  <div class="in-pic"><img src="img/v3/pile.jpg" alt="Купа чорного одягу зі шкіри й трикотажу"></div>
+  <div class="in-pic"><img src="img/v3/pile.jpg" alt="Купа чорного одягу зі шкіри й трикотажу" fetchpriority="high"></div>
   <div class="in-actions">
     <a href="#home" class="in-btn" id="enter"><span>До каталогу</span></a>
-    <a href="#story" class="in-btn in-btn--ghost" id="enter-story"><span>Історія · Журнал</span></a>
+    <a href="#story" class="in-btn in-btn--ghost" id="enter-story"><span>Історія</span></a>
   </div>
-  <div class="in-foot"><span>Колекція FW26</span><span class="in-count" id="count">000</span><span>Київ</span></div>
+  <div class="in-foot"><span>Колекція FW26</span><span>Київ</span></div>
   <div class="in-line"><i id="bar"></i></div>
 </section>
 
@@ -37,7 +39,7 @@
   <footer class="ft">
     <div class="ft-c">
       <a href="#home" class="ft-logo">MISTL</a>
-      <div class="fcol"><b>Каталог</b><a href="#story">Історія · Журнал</a><a href="#looks">Образи</a><a href="#outerwear">Верхній одяг</a><a href="#bottoms">Нижній одяг</a><a href="#accessories">Аксесуари</a></div>
+      <div class="fcol"><b>Каталог</b><a href="#story">Історія</a><a href="#looks">Образи</a><a href="#outerwear">Верхній одяг</a><a href="#bottoms">Нижній одяг</a><a href="#accessories">Аксесуари</a></div>
       <div class="fcol"><b>Допомога</b><button type="button" data-info="sizes">Таблиця розмірів</button><button type="button" data-info="delivery">Доставка по Україні</button><button type="button" data-info="returns">Повернення 14 днів</button><button type="button" data-info="care">Догляд за річчю</button></div>
       <div class="fcol"><b>Контакти</b><a href="mailto:hello@mistl.ua">hello@mistl.ua</a><button type="button" data-info="social">Instagram</button><button type="button" data-info="social">Telegram</button></div>
     </div>
@@ -90,10 +92,6 @@
       </div>
       <button id="story-next" class="story-nav-btn" type="button" aria-label="Наступний розворот">→</button>
     </div>
-
-    <p class="story-hint">
-      Гортайте колесом миші, потягніть за кутик сторінки або натисніть ← → · Esc — повернутися
-    </p>
   </div>
 </section>
 

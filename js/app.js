@@ -44,7 +44,7 @@
     return '<section class="hero"><div class="h-l"><span class="cap g rv">Колекція FW26</span>' +
       '<h1 class="h-logo">' + lines('MISTL') + '</h1>' +
       '<p class="h-p rv">Перша колекція: ' + D.items.length + ' речей і ' + D.looks.length + ' образи. Шкіра, вовна, шифон. Розміри XS–XL.</p>' +
-      '<div class="h-cta rv"><a class="btn" href="#outerwear"><span>Перейти до каталогу</span></a><a class="btn o" href="#story"><span>Історія · Журнал</span></a><a class="lnk" href="#looks">Дивитися образи</a></div>' +
+      '<div class="h-cta rv"><a class="btn" href="#outerwear"><span>Перейти до каталогу</span></a><a class="btn o" href="#story"><span>Історія</span></a><a class="lnk" href="#looks">Дивитися образи</a></div>' +
       '<div class="h-sc cap g"><span>Гортайте вниз</span><span>01 / 04</span></div></div>' +
       '<div class="h-pic ri" data-par="0.05"><img src="' + img('v3/glove.jpg') + '" alt="Шкіряна рукавичка зі збіркою"></div></section>' +
       '<section class="sec"><div class="sec-h"><div><span class="cap g k rv">02 / 04</span><h2>' + lines('Розділи') + '</h2></div><span class="cap g rv">' + D.items.length + ' речей</span></div>' +
@@ -169,7 +169,7 @@
   }
   function closeModal() {
     modal.classList.remove('in'); document.body.classList.remove('lock');
-    setTimeout(function () { modal.hidden = true; if (lastFocus) lastFocus.focus(); }, 1000);
+    setTimeout(function () { modal.hidden = true; if (lastFocus) lastFocus.focus(); }, 420);
   }
   $('#m-ok').addEventListener('click', closeModal); $('#m-x').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
@@ -211,7 +211,7 @@
       showHeader(0);
     }
     current = 'story';
-    document.title = 'Історія · Журнал — MISTL';
+    document.title = 'Історія — MISTL';
     $$('#nav a').forEach(function (a) { a.classList.toggle('on', a.dataset.k === 'story'); });
     if (window.MISTL_STORY) {
       var backTarget = prevRoute || 'home';
@@ -267,28 +267,29 @@
     setTimeout(function () {
       render(h);
       requestAnimationFrame(function () { requestAnimationFrame(function () { shop.classList.remove('fade'); }); });
-    }, 750);
+    }, 300);
   }
 
   /* ---------- заставка ---------- */
   function showIntro() {
     first = false; document.title = 'MISTL'; intro.hidden = false; intro.className = 'intro'; shop.hidden = true; document.body.classList.add('is-loading');
-    var bar = $('#bar'), cnt = $('#count'), t0 = performance.now(), dur = RM ? 1 : 1700;
+    var bar = $('#bar'), cnt = $('#count'), t0 = performance.now(), dur = RM ? 1 : 650;
     var im = $('.in-pic img'), loaded = im.complete;
     if (!loaded) im.addEventListener('load', function () { loaded = true; }, { once: true });
     (function tick(t) {
       var p = Math.min(1, (t - t0) / dur); if (!loaded && p > .9) p = .9;
       var e = 1 - Math.pow(1 - p, 3);
-      bar.style.transform = 'scaleX(' + e + ')'; cnt.textContent = ('00' + Math.round(e * 100)).slice(-3);
+      if (bar) bar.style.transform = 'scaleX(' + e + ')';
+      if (cnt) cnt.textContent = ('00' + Math.round(e * 100)).slice(-3);
       if (p < 1) requestAnimationFrame(tick); else intro.classList.add('ready');
     })(t0);
   }
   $('#enter').addEventListener('click', function (e) {
     e.preventDefault();
     current = 'home'; prevRoute = 'intro'; history.pushState(null, '', '#home');
-    shop.hidden = false; render('home'); showHeader(600);
+    shop.hidden = false; render('home'); showHeader(180);
     intro.classList.add('out');
-    setTimeout(function () { intro.hidden = true; intro.className = 'intro'; document.body.classList.remove('is-loading'); }, RM ? 0 : 1400);
+    setTimeout(function () { intro.hidden = true; intro.className = 'intro'; document.body.classList.remove('is-loading'); }, RM ? 0 : 560);
   });
   var enterStory = $('#enter-story');
   if (enterStory) {
