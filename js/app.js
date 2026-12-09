@@ -34,7 +34,7 @@
   }
   function lookCard(l, i, big) {
     return '<a class="lk rv" href="#look-' + (i + 1) + '" data-cur="Образ"><div class="lk-pic"><img src="' + img(l.cover) + '" alt="Образ ' + pad(i + 1) + '" loading="lazy"></div>' +
-      '<div class="lk-t"><b>Образ ' + pad(i + 1) + '</b><span class="cap g">' + l.items.length + ' речі</span></div>' + (big ? '<p class="g">' + esc(l.line) + '</p>' : '') + '</a>';
+      '<div class="lk-t"><b>Образ ' + pad(i + 1) + '</b><span class="cap g">' + l.items.length + ' ' + plural(l.items.length) + '</span></div>' + (big ? '<p class="g">' + esc(l.line) + '</p>' : '') + '</a>';
   }
 
   /* ---------- сторінки ---------- */
@@ -79,7 +79,7 @@
       '<div class="lnav"><a class="lnk" href="#look-' + prev + '">← Образ ' + pad(prev) + '</a><div class="lstrip">' +
       D.looks.map(function (x, i) { return '<a class="ls' + (i === n - 1 ? ' on' : '') + '" href="#look-' + (i + 1) + '"><img src="' + img(x.cover) + '" alt="Образ ' + pad(i + 1) + '"></a>'; }).join('') +
       '</div><a class="lnk" href="#look-' + next + '">Образ ' + pad(next) + ' →</a></div>' +
-      '<section class="sec"><div class="sec-h"><h2>' + lines('Речі з образу') + '</h2><span class="cap g rv">' + l.items.length + ' речі · ' + uah(sum) + '</span></div>' +
+      '<section class="sec"><div class="sec-h"><h2>' + lines('Речі з образу') + '</h2><span class="cap g rv">' + l.items.length + ' ' + plural(l.items.length) + ' · ' + uah(sum) + '</span></div>' +
       grid(l.items, 'items seq') + '</section>';
   }
 
